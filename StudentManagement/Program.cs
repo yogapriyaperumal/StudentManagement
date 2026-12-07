@@ -1,23 +1,53 @@
+
+using Microsoft.EntityFrameworkCore;
+using StudentManagement.Api.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+// Register Controllers
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
+// Register OpenAPI
 builder.Services.AddOpenApi();
 
+// Configure SQL Server Database Connection
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")
+    )
+);
+
+// Configure CORS for Angular
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AngularPolicy", policy =>
+    {
+        policy.WithOrigins("http://localhost:4200")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
+// Build the application
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Configure OpenAPI in Development
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
+// Enable HTTPS
 app.UseHttpsRedirection();
 
+//Enable CORS
+app.UseCors("AngularPolicy");
+
+//Enable Authorization
 app.UseAuthorization();
 
+//Map Controller Endpoints
 app.MapControllers();
 
+//Run Application
 app.Run();
