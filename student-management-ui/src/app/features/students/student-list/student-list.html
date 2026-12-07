@@ -1,1 +1,26 @@
-<p>student-list works!</p>
+
+<h2>Student Management</h2>
+
+<h3>Student List</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Department</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (student of students; track student.studentId) {
+      <tr>
+        <td>{{ student.studentId }}</td>
+        <td>{{ student.studentName }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.departmentName }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
