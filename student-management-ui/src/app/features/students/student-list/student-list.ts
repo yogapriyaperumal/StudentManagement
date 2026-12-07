@@ -1,24 +1,17 @@
 
-import { Component } from '@angular/core';
-
-interface Student {
-  studentId: number;
-  studentName: string;
-  email: string;
-  departmentName: string;
-}
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-student-list',
   standalone: true,
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './student-list.html',
   styleUrl: './student-list.css'
 })
-export class StudentList {
+export class StudentList implements OnInit, OnDestroy {
 
-  // Sample student data
-  students: Student[] = [
+  students = [
     {
       studentId: 1,
       studentName: 'Arun',
@@ -33,4 +26,36 @@ export class StudentList {
     }
   ];
 
+  studentName = '';
+  email = '';
+  departmentName = 'AI & DS';
+
+  ngOnInit(): void {
+    console.log('Student List component initialized');
+
+    this.loadStudents();
+  }
+
+  loadStudents(): void {
+    console.log('Loading student records...');
+  }
+
+  addStudent(): void {
+    const newStudent = {
+      studentId: this.students.length + 1,
+      studentName: this.studentName,
+      email: this.email,
+      departmentName: this.departmentName
+    };
+
+    this.students.push(newStudent);
+
+    this.studentName = '';
+    this.email = '';
+    this.departmentName = 'AI & DS';
+  }
+
+  ngOnDestroy(): void {
+    console.log('Student List component destroyed');
+  }
 }

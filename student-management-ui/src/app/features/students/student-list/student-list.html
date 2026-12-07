@@ -1,6 +1,46 @@
 
 <h2>Student Management</h2>
 
+<h3>Add Student</h3>
+
+<form (ngSubmit)="addStudent()">
+
+  <label>Student Name</label>
+  <input
+    type="text"
+    name="studentName"
+    [(ngModel)]="studentName"
+    required
+  >
+
+  <label>Email</label>
+  <input
+    type="email"
+    name="email"
+    [(ngModel)]="email"
+    required
+  >
+
+  <label>Department</label>
+  <select
+    name="departmentName"
+    [(ngModel)]="departmentName"
+  >
+    <option value="AI & DS">AI & DS</option>
+    <option value="CSE">CSE</option>
+  </select>
+
+  <button
+    type="submit"
+    [disabled]="!studentName.trim() || !email.trim()"
+  >
+    Add Student
+  </button>
+
+</form>
+
+<hr>
+
 <h3>Student List</h3>
 
 <table>
