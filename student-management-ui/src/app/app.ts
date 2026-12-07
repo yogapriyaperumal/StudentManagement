@@ -1,9 +1,10 @@
+
 import { Component } from '@angular/core';
-import { StudentList } from './features/students/student-list/student-list';
+import { RouterLink,RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [StudentList],
+  imports: [RouterLink,RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
