@@ -17,13 +17,31 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Student>()
-            .HasIndex(s => s.Email)
-            .IsUnique();
+        base.OnModelCreating(modelBuilder);
 
-        modelBuilder.Entity<Student>()
-            .HasOne(s => s.Department)
-            .WithMany(d => d.Students)
-            .HasForeignKey(s => s.DepartmentId);
+        modelBuilder.Entity<Student>(entity =>
+        {
+            entity.Property(s => s.StudentName)
+                .HasColumnType("varchar(100)")
+                .IsRequired();
+
+            entity.Property(s => s.Email)
+                .HasColumnType("varchar(150)")
+                .IsRequired();
+
+            entity.HasIndex(s => s.Email)
+                .IsUnique();
+
+            entity.HasOne(s => s.Department)
+                .WithMany(d => d.Students)
+                .HasForeignKey(s => s.DepartmentId);
+        });
+
+        modelBuilder.Entity<Department>(entity =>
+        {
+            entity.Property(d => d.DepartmentName)
+                .HasColumnType("varchar(100)")
+                .IsRequired();
+        });
     }
 }
