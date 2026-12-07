@@ -2,7 +2,7 @@
 using StudentManagement.Models;
 using System.Reflection.Emit;
 
-namespace StudentManagement.Api.Data;
+namespace StudentManagement.Data;
 
 public class AppDbContext : DbContext
 {

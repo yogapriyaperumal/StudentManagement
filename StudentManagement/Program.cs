@@ -1,6 +1,6 @@
 
 using Microsoft.EntityFrameworkCore;
-using StudentManagement.Api.Data;
+using StudentManagement.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
