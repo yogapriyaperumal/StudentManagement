@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "da3gAby7KHc=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\DELL\\OneDrive\\Desktop\\HCL\\StudentManagement\\StudentManagement\\StudentManagement.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\DELL\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.12\\microsoft.aspnetcore.openapi.10.0.12.nupkg.sha512",
+    "C:\\Users\\DELL\\.nuget\\packages\\microsoft.entityframeworkcore.tools\\11.0.0\\microsoft.entityframeworkcore.tools.11.0.0.nupkg.sha512",
+    "C:\\Users\\DELL\\.nuget\\packages\\microsoft.openapi\\2.12.0\\microsoft.openapi.2.12.0.nupkg.sha512"
+  ],
+  "logs": []
+}
