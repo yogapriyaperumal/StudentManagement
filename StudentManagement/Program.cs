@@ -1,6 +1,8 @@
 
 using Microsoft.EntityFrameworkCore;
 using StudentManagement.Data;
+using StudentManagement.Repositories;
+using StudentManagement.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,6 +30,11 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IProductService, ProductService>();
 // Build the application
 var app = builder.Build();
 

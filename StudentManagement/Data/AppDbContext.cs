@@ -77,13 +77,16 @@ public class AppDbContext : DbContext
             entity.Property(p => p.Price)
                 .HasColumnType("decimal(10,2)");
 
-            entity.HasCheckConstraint(
-                "CK_Products_Price",
-                "[Price] > 0");
+            entity.ToTable(table =>
+            {
+                table.HasCheckConstraint(
+                    "CK_Products_Price",
+                    "[Price] > 0");
 
-            entity.HasCheckConstraint(
-                "CK_Products_StockQuantity",
-                "[StockQuantity] >= 0");
+                table.HasCheckConstraint(
+                    "CK_Products_StockQuantity",
+                    "[StockQuantity] >= 0");
+            });
 
             entity.HasOne(p => p.Category)
                 .WithMany(c => c.Products)
