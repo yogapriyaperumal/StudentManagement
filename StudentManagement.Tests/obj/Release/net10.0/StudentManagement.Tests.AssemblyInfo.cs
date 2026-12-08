@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("StudentManagement.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+436768741dd020e3906ae8a1ec48819a61aafda9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c224bc002daa2405a9e42057c2f92354a8e83be1")]
 [assembly: System.Reflection.AssemblyProductAttribute("StudentManagement.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("StudentManagement.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
