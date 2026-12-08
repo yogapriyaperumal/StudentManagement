@@ -1,0 +1,55 @@
+<h2>Category Management</h2>
+
+<form (ngSubmit)="saveCategory()">
+  <label>Category Name</label>
+  <input
+    type="text"
+    name="categoryName"
+    [(ngModel)]="categoryName"
+    required
+    maxlength="100"
+  />
+
+  <button type="submit">
+    {{ editId === null ? 'Add Category' : 'Update Category' }}
+  </button>
+
+  @if (editId !== null) {
+    <button type="button" (click)="resetForm()">Cancel</button>
+  }
+</form>
+
+@if (error) {
+  <p>{{ error }}</p>
+}
+
+<h3>Category List</h3>
+
+<table border="1" cellpadding="8">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Category Name</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (category of categories; track category.categoryId) {
+      <tr>
+        <td>{{ category.categoryId }}</td>
+        <td>{{ category.categoryName }}</td>
+        <td>
+          <button type="button" (click)="editCategory(category)">Edit</button>
+          <button type="button" (click)="deleteCategory(category.categoryId)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="3">No categories found.</td>
+      </tr>
+    }
+  </tbody>
+</table>

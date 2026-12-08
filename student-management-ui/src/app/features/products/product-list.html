@@ -1,0 +1,109 @@
+<h2>Product Management</h2>
+
+<form (ngSubmit)="saveProduct()">
+  <p>
+    <label>Product Name</label>
+    <input
+      name="productName"
+      [(ngModel)]="productName"
+      required
+      maxlength="150"
+    />
+  </p>
+
+  <p>
+    <label>Description</label>
+    <textarea
+      name="description"
+      [(ngModel)]="description"
+      maxlength="500"
+    ></textarea>
+  </p>
+
+  <p>
+    <label>Price</label>
+    <input
+      type="number"
+      name="price"
+      [(ngModel)]="price"
+      min="0.01"
+      step="0.01"
+      required
+    />
+  </p>
+
+  <p>
+    <label>Stock Quantity</label>
+    <input
+      type="number"
+      name="stockQuantity"
+      [(ngModel)]="stockQuantity"
+      min="0"
+      step="1"
+      required
+    />
+  </p>
+
+  <p>
+    <label>Category</label>
+    <select name="categoryId" [(ngModel)]="categoryId" required>
+      <option [ngValue]="null">Select Category</option>
+      @for (category of categories; track category.categoryId) {
+        <option [ngValue]="category.categoryId">
+          {{ category.categoryName }}
+        </option>
+      }
+    </select>
+  </p>
+
+  <button type="submit">
+    {{ editId === null ? 'Add Product' : 'Update Product' }}
+  </button>
+
+  @if (editId !== null) {
+    <button type="button" (click)="resetForm()">Cancel</button>
+  }
+</form>
+
+@if (error) {
+  <p>{{ error }}</p>
+}
+
+<h3>Product List</h3>
+
+<table border="1" cellpadding="8">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Product</th>
+      <th>Description</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th>Category</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (product of products; track product.productId) {
+      <tr>
+        <td>{{ product.productId }}</td>
+        <td>{{ product.productName }}</td>
+        <td>{{ product.description }}</td>
+        <td>{{ product.price }}</td>
+        <td>{{ product.stockQuantity }}</td>
+        <td>{{ product.categoryName }}</td>
+        <td>
+          <button type="button" (click)="editProduct(product)">Edit</button>
+          <button type="button" (click)="deleteProduct(product.productId)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="7">No products found.</td>
+      </tr>
+    }
+  </tbody>
+</table>
