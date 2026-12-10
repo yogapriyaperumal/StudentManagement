@@ -1,0 +1,45 @@
+
+<div class="auth-container">
+  <h2>Create Account</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+    <label for="fullName">Full Name</label>
+    <input id="fullName" type="text" formControlName="fullName">
+
+    @if (registerForm.controls.fullName.touched &&
+         registerForm.controls.fullName.invalid) {
+      <small>Enter a name with at least 3 characters.</small>
+    }
+
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email">
+
+    @if (registerForm.controls.email.touched &&
+         registerForm.controls.email.invalid) {
+      <small>Enter a valid email address.</small>
+    }
+
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password">
+
+    @if (registerForm.controls.password.touched &&
+         registerForm.controls.password.invalid) {
+      <small>Password must contain at least 8 characters.</small>
+    }
+
+    <button type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Registering...' : 'Register' }}
+    </button>
+  </form>
+
+  @if (successMessage) {
+    <p class="success">{{ successMessage }}</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <p>Already have an account? <a routerLink="/login">Login</a></p>
+</div>

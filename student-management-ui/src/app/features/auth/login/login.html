@@ -1,0 +1,33 @@
+
+<div class="auth-container">
+  <h2>Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email">
+
+    @if (loginForm.controls.email.touched &&
+         loginForm.controls.email.invalid) {
+      <small>Enter a valid email address.</small>
+    }
+
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password">
+
+    @if (loginForm.controls.password.touched &&
+         loginForm.controls.password.invalid) {
+      <small>Password is required.</small>
+    }
+
+    <button type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Logging in...' : 'Login' }}
+    </button>
+  </form>
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <p>Don't have an account? <a routerLink="/register">Register</a></p>
+</div>
