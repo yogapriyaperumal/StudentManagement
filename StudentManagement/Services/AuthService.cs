@@ -8,13 +8,16 @@ public class AuthService : IAuthService
 {
     private readonly IAuthRepository _authRepository;
     private readonly PasswordService _passwordService;
+    private readonly JwtService _jwtService;
 
     public AuthService(
-        IAuthRepository authRepository,
-        PasswordService passwordService)
+    IAuthRepository authRepository,
+    PasswordService passwordService,
+    JwtService jwtService)
     {
         _authRepository = authRepository;
         _passwordService = passwordService;
+        _jwtService = jwtService;
     }
 
     // USER REGISTRATION
@@ -86,7 +89,8 @@ public class AuthService : IAuthService
             UserId = user.UserId,
             FullName = user.FullName,
             Email = user.Email,
-            Role = user.Role.ToString()
+            Role = user.Role.ToString(),
+            Token = _jwtService.GenerateToken(user)
         };
     }
 }

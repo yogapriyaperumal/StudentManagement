@@ -224,3 +224,4 @@ C:\Users\DELL\OneDrive\Desktop\HCL\StudentManagement\StudentManagement.Tests\obj
 C:\Users\DELL\OneDrive\Desktop\HCL\StudentManagement\StudentManagement.Tests\obj\Debug\net10.0\StudentManagement.Tests.pdb
 C:\Users\DELL\OneDrive\Desktop\HCL\StudentManagement\StudentManagement.Tests\obj\Debug\net10.0\StudentManagement.Tests.genruntimeconfig.cache
 C:\Users\DELL\OneDrive\Desktop\HCL\StudentManagement\StudentManagement.Tests\obj\Debug\net10.0\ref\StudentManagement.Tests.dll
+C:\Users\DELL\OneDrive\Desktop\HCL\StudentManagement\StudentManagement.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
