@@ -72,4 +72,27 @@ public class AuthController : ControllerBase
         });
     }
 
+    [HttpGet("admin-test")]
+    [Authorize(Roles = "Admin")]
+    public IActionResult AdminTest()
+    {
+        return Ok(new
+        {
+            Message = "Welcome, Admin! You have access.",
+            Role = "Admin"
+        });
+    }
+
+    [HttpGet("customer-test")]
+    [Authorize(Roles = "Customer")]
+    public IActionResult CustomerTest()
+    {
+        return Ok(new
+        {
+            Message = "Welcome, Customer! You have access.",
+            Role = "Customer"
+        });
+    }
+
+
 }

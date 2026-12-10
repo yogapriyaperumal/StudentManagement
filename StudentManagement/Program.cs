@@ -45,6 +45,7 @@ builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<JwtService>();
 
+builder.Services.AddScoped<AdminSeeder>();
 // Read JWT settings
 var jwtSettings = builder.Configuration
     .GetSection("Jwt")
@@ -93,6 +94,14 @@ builder.Services
 // Build application
 var app = builder.Build();
 
+// Create the initial Admin account if configured
+using (var scope = app.Services.CreateScope())
+{
+    var adminSeeder = scope.ServiceProvider
+        .GetRequiredService<AdminSeeder>();
+
+    await adminSeeder.CreateAdminIfNotExistsAsync();
+}
 // Configure OpenAPI in Development
 if (app.Environment.IsDevelopment())
 {
@@ -110,3 +119,5 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+public partial class Program { }
