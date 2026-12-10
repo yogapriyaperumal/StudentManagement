@@ -1,3 +1,5 @@
+
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StudentManagement.DTOs.Categories;
 using StudentManagement.Services;
@@ -6,6 +8,7 @@ namespace StudentManagement.Controllers;
 
 [ApiController]
 [Route("api/categories")]
+[Authorize]
 public class CategoriesController : ControllerBase
 {
     private readonly ICategoryService _service;
@@ -15,6 +18,7 @@ public class CategoriesController : ControllerBase
         _service = service;
     }
 
+    // Both Admin and Customer can view categories
     [HttpGet]
     public async Task<IActionResult> GetAll() =>
         Ok(await _service.GetAllAsync());
@@ -26,7 +30,9 @@ public class CategoriesController : ControllerBase
         return result == null ? NotFound() : Ok(result);
     }
 
+    // Only Admin can create categories
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create(CategoryCreateDto dto)
     {
         try
@@ -41,7 +47,9 @@ public class CategoriesController : ControllerBase
         }
     }
 
+    // Only Admin can update categories
     [HttpPut("{id:int}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Update(int id, CategoryCreateDto dto)
     {
         try
@@ -55,7 +63,9 @@ public class CategoriesController : ControllerBase
         }
     }
 
+    // Only Admin can delete categories
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id)
     {
         try

@@ -1,3 +1,5 @@
+
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StudentManagement.DTOs.Products;
 using StudentManagement.Services;
@@ -6,6 +8,7 @@ namespace StudentManagement.Controllers;
 
 [ApiController]
 [Route("api/products")]
+[Authorize]
 public class ProductsController : ControllerBase
 {
     private readonly IProductService _service;
@@ -15,6 +18,7 @@ public class ProductsController : ControllerBase
         _service = service;
     }
 
+    // Both Admin and Customer can view products
     [HttpGet]
     public async Task<IActionResult> GetAll() =>
         Ok(await _service.GetAllAsync());
@@ -26,7 +30,9 @@ public class ProductsController : ControllerBase
         return result == null ? NotFound() : Ok(result);
     }
 
+    // Only Admin can create products
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create(ProductCreateDto dto)
     {
         try
@@ -41,7 +47,9 @@ public class ProductsController : ControllerBase
         }
     }
 
+    // Only Admin can update products
     [HttpPut("{id:int}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Update(int id, ProductCreateDto dto)
     {
         try
@@ -55,7 +63,9 @@ public class ProductsController : ControllerBase
         }
     }
 
+    // Only Admin can delete products
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id)
     {
         var deleted = await _service.DeleteAsync(id);

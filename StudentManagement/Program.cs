@@ -1,19 +1,21 @@
 
+using System.Security.Claims;
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using StudentManagement.Data;
+using StudentManagement.Models;
 using StudentManagement.Repositories;
 using StudentManagement.Services;
-using StudentManagement.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Register Controllers
+// Register Controllers and OpenAPI
 builder.Services.AddControllers();
-
-// Register OpenAPI
 builder.Services.AddOpenApi();
 
-// Configure SQL Server Database Connection
+// Configure SQL Server
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")
@@ -31,23 +33,64 @@ builder.Services.AddCors(options =>
     });
 });
 
+// Register Category and Product dependencies
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
-
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IProductService, ProductService>();
+
+// Register Authentication dependencies
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
-
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<JwtService>();
 
-builder.Services.AddScoped<PasswordService>();
+// Read JWT settings
+var jwtSettings = builder.Configuration
+    .GetSection("Jwt")
+    .Get<JwtSettings>()
+    ?? throw new InvalidOperationException("JWT settings are missing.");
+
+if (string.IsNullOrWhiteSpace(jwtSettings.Issuer) ||
+    string.IsNullOrWhiteSpace(jwtSettings.Audience) ||
+    string.IsNullOrWhiteSpace(jwtSettings.SecretKey) ||
+    Encoding.UTF8.GetByteCount(jwtSettings.SecretKey) < 32 ||
+    jwtSettings.ExpiryMinutes <= 0)
+{
+    throw new InvalidOperationException("JWT settings are invalid. Check Issuer, Audience, SecretKey (minimum 32 bytes), and ExpiryMinutes.");
+}
 
 builder.Services.Configure<JwtSettings>(
-    builder.Configuration.GetSection("Jwt"));
+    builder.Configuration.GetSection("Jwt")
+);
 
-builder.Services.AddScoped<JwtService>();
-// Build the application
+// Configure JWT token validation
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = jwtSettings.Issuer,
+
+            ValidateAudience = true,
+            ValidAudience = jwtSettings.Audience,
+
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(jwtSettings.SecretKey)
+            ),
+
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.Zero,
+
+            NameClaimType = ClaimTypes.Name,
+            RoleClaimType = ClaimTypes.Role
+        };
+    });
+
+// Build application
 var app = builder.Build();
 
 // Configure OpenAPI in Development
@@ -56,17 +99,14 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-// Enable HTTPS
 app.UseHttpsRedirection();
 
-//Enable CORS
 app.UseCors("AngularPolicy");
 
-//Enable Authorization
+// IMPORTANT: Authentication must come before Authorization
+app.UseAuthentication();
 app.UseAuthorization();
 
-//Map Controller Endpoints
 app.MapControllers();
 
-//Run Application
 app.Run();

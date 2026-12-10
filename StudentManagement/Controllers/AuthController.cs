@@ -1,6 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using StudentManagement.DTOs.Auth;
 using StudentManagement.Services;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
+using System.IdentityModel.Tokens.Jwt;
 
 namespace StudentManagement.Controllers;
 
@@ -48,4 +51,25 @@ public class AuthController : ControllerBase
             return Unauthorized(new { message = ex.Message });
         }
     }
+
+    [HttpGet("me")]
+    [Authorize]
+    public IActionResult GetCurrentUser()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+                     ?? User.FindFirstValue(JwtRegisteredClaimNames.Sub);
+
+        var email = User.FindFirstValue(JwtRegisteredClaimNames.Email);
+        var fullName = User.FindFirstValue(ClaimTypes.Name);
+        var role = User.FindFirstValue(ClaimTypes.Role);
+
+        return Ok(new
+        {
+            UserId = userId,
+            FullName = fullName,
+            Email = email,
+            Role = role
+        });
+    }
+
 }
