@@ -170,7 +170,7 @@
           "buildTransitive/net8.0/_._": {}
         }
       },
-      "Microsoft.CodeCoverage/18.12.0": {
+      "Microsoft.CodeCoverage/18.13.0": {
         "type": "package",
         "compile": {
           "lib/net8.0/Microsoft.VisualStudio.CodeCoverage.Shim.dll": {}
@@ -1173,11 +1173,11 @@
           }
         }
       },
-      "Microsoft.NET.Test.Sdk/18.12.0": {
+      "Microsoft.NET.Test.Sdk/18.13.0": {
         "type": "package",
         "dependencies": {
-          "Microsoft.CodeCoverage": "18.12.0",
-          "Microsoft.TestPlatform.TestHost": "18.12.0"
+          "Microsoft.CodeCoverage": "18.13.0",
+          "Microsoft.TestPlatform.TestHost": "18.13.0"
         },
         "compile": {
           "lib/net8.0/_._": {}
@@ -1216,7 +1216,7 @@
           }
         }
       },
-      "Microsoft.TestPlatform.ObjectModel/18.12.0": {
+      "Microsoft.TestPlatform.ObjectModel/18.13.0": {
         "type": "package",
         "compile": {
           "lib/net8.0/Microsoft.TestPlatform.CoreUtilities.dll": {},
@@ -1313,10 +1313,10 @@
           }
         }
       },
-      "Microsoft.TestPlatform.TestHost/18.12.0": {
+      "Microsoft.TestPlatform.TestHost/18.13.0": {
         "type": "package",
         "dependencies": {
-          "Microsoft.TestPlatform.ObjectModel": "18.12.0"
+          "Microsoft.TestPlatform.ObjectModel": "18.13.0"
         },
         "compile": {
           "lib/net8.0/Microsoft.TestPlatform.CommunicationUtilities.dll": {},
@@ -2127,10 +2127,10 @@
         "useSharedDesignerContext.txt"
       ]
     },
-    "Microsoft.CodeCoverage/18.12.0": {
-      "sha512": "OhOPSaCAQhBJgXF1OrX0uK3eTkwZ1XnM44iGLZplYgKrmgKzQUdv9xtGGaE568RuQ738TlrTJ3pm9aWL5FH7iw==",
+    "Microsoft.CodeCoverage/18.13.0": {
+      "sha512": "O8AU4DCcO3P0PTkdW5lmXLwvYhF0Kv9EyDZTmNRxhlZuRUEcZxVlvOIlASW9zSMiQT6UPgsqdKFqo+pcKIMRfg==",
       "type": "package",
-      "path": "microsoft.codecoverage/18.12.0",
+      "path": "microsoft.codecoverage/18.13.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -2211,7 +2211,7 @@
         "build/netstandard2.0/zh-Hant/Microsoft.VisualStudio.TraceDataCollector.resources.dll",
         "lib/net462/Microsoft.VisualStudio.CodeCoverage.Shim.dll",
         "lib/net8.0/Microsoft.VisualStudio.CodeCoverage.Shim.dll",
-        "microsoft.codecoverage.18.12.0.nupkg.sha512",
+        "microsoft.codecoverage.18.13.0.nupkg.sha512",
         "microsoft.codecoverage.nuspec"
       ]
     },
@@ -3574,10 +3574,10 @@
         "microsoft.identitymodel.tokens.nuspec"
       ]
     },
-    "Microsoft.NET.Test.Sdk/18.12.0": {
-      "sha512": "MdVkskM2ZCKSlNts5DIbz9MZidX7SwcXKBoBqY4XT91b30hAwC8PkjWbdGKRak6BKAD1BQqaZnh/SD0AJGoDCQ==",
+    "Microsoft.NET.Test.Sdk/18.13.0": {
+      "sha512": "YuUKyZeUpli+YIYAHEEp4G4LzAAL5YtiQtIk6ZugaGIq0T1VHC/kMlu/gCsP3+bIPR9nGy9tRCyLrcx3BhR/hQ==",
       "type": "package",
-      "path": "microsoft.net.test.sdk/18.12.0",
+      "path": "microsoft.net.test.sdk/18.13.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -3603,7 +3603,7 @@
         "lib/native/_._",
         "lib/net462/_._",
         "lib/net8.0/_._",
-        "microsoft.net.test.sdk.18.12.0.nupkg.sha512",
+        "microsoft.net.test.sdk.18.13.0.nupkg.sha512",
         "microsoft.net.test.sdk.nuspec"
       ]
     },
@@ -3643,10 +3643,10 @@
         "microsoft.sqlserver.server.nuspec"
       ]
     },
-    "Microsoft.TestPlatform.ObjectModel/18.12.0": {
-      "sha512": "ilT2o4v/c1joLgsfzS4dYQ71bWAy/RsA6fBY7f5OEUpUsUhwIzoliGeXdS3yctWuy4NZyuSVlO7dPX4ed7R06A==",
+    "Microsoft.TestPlatform.ObjectModel/18.13.0": {
+      "sha512": "frrT68FSqHP+wHDF6AoOflZwmfCstO2psxu6qhvY3K4F5ewvf02OrQ+Yy25kBQGy4SPQ/d24kVOZxy9i/9/NtQ==",
       "type": "package",
-      "path": "microsoft.testplatform.objectmodel/18.12.0",
+      "path": "microsoft.testplatform.objectmodel/18.13.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -3742,14 +3742,14 @@
         "lib/netstandard2.0/zh-Hans/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
         "lib/netstandard2.0/zh-Hant/Microsoft.TestPlatform.CoreUtilities.resources.dll",
         "lib/netstandard2.0/zh-Hant/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
-        "microsoft.testplatform.objectmodel.18.12.0.nupkg.sha512",
+        "microsoft.testplatform.objectmodel.18.13.0.nupkg.sha512",
         "microsoft.testplatform.objectmodel.nuspec"
       ]
     },
-    "Microsoft.TestPlatform.TestHost/18.12.0": {
-      "sha512": "WTT912JUqmFa2BkCeXPkMCUpbYOqsbeRfRJdhaIQROx49iokgnGPAlKvXmHWKC9nJwWrHwSQfR+k+Qn7NCxfzw==",
+    "Microsoft.TestPlatform.TestHost/18.13.0": {
+      "sha512": "XvZpGSw5K8plUz7/FtT9VBb3BKuIr7bvJDLch7ADaG1wuQD4B309zC1sFulSbfYyYXKG9MLqM9ZgL1ForYorAw==",
       "type": "package",
-      "path": "microsoft.testplatform.testhost/18.12.0",
+      "path": "microsoft.testplatform.testhost/18.13.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -3814,7 +3814,7 @@
         "lib/net8.0/zh-Hant/Microsoft.TestPlatform.CommunicationUtilities.resources.dll",
         "lib/net8.0/zh-Hant/Microsoft.TestPlatform.CrossPlatEngine.resources.dll",
         "lib/net8.0/zh-Hant/Microsoft.VisualStudio.TestPlatform.Common.resources.dll",
-        "microsoft.testplatform.testhost.18.12.0.nupkg.sha512",
+        "microsoft.testplatform.testhost.18.13.0.nupkg.sha512",
         "microsoft.testplatform.testhost.nuspec"
       ]
     },
@@ -4287,7 +4287,7 @@
     "net10.0": [
       "Microsoft.AspNetCore.Mvc.Testing >= 10.0.12",
       "Microsoft.EntityFrameworkCore.Sqlite >= 10.0.0",
-      "Microsoft.NET.Test.Sdk >= 18.12.0",
+      "Microsoft.NET.Test.Sdk >= 18.13.0",
       "Moq >= 4.21.0",
       "StudentManagement >= 1.0.0",
       "System.Security.Cryptography.Pkcs >= 9.0.21",
@@ -4362,7 +4362,7 @@
           },
           "Microsoft.NET.Test.Sdk": {
             "target": "Package",
-            "version": "[18.12.0, )"
+            "version": "[18.13.0, )"
           },
           "Moq": {
             "target": "Package",

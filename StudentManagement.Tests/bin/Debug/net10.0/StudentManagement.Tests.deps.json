@@ -40,7 +40,7 @@
         "dependencies": {
           "Microsoft.AspNetCore.Mvc.Testing": "10.0.12",
           "Microsoft.EntityFrameworkCore.Sqlite": "10.0.0",
-          "Microsoft.NET.Test.Sdk": "18.12.0",
+          "Microsoft.NET.Test.Sdk": "18.13.0",
           "Moq": "4.21.0",
           "StudentManagement": "1.0.0",
           "System.Security.Cryptography.Pkcs": "9.0.21",
@@ -485,11 +485,11 @@
           "lib/net10.0/Microsoft.Bcl.Cryptography.dll": {}
         }
       },
-      "Microsoft.CodeCoverage/18.12.0": {
+      "Microsoft.CodeCoverage/18.13.0": {
         "runtime": {
           "lib/net8.0/Microsoft.VisualStudio.CodeCoverage.Shim.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "18.1200.26.47103"
+            "fileVersion": "18.1300.26.56903"
           }
         },
         "compile": {
@@ -825,10 +825,10 @@
           "lib/net10.0/Microsoft.IdentityModel.Tokens.dll": {}
         }
       },
-      "Microsoft.NET.Test.Sdk/18.12.0": {
+      "Microsoft.NET.Test.Sdk/18.13.0": {
         "dependencies": {
-          "Microsoft.CodeCoverage": "18.12.0",
-          "Microsoft.TestPlatform.TestHost": "18.12.0"
+          "Microsoft.CodeCoverage": "18.13.0",
+          "Microsoft.TestPlatform.TestHost": "18.13.0"
         }
       },
       "Microsoft.OpenApi/2.12.0": {
@@ -853,19 +853,19 @@
           "lib/netstandard2.0/Microsoft.SqlServer.Server.dll": {}
         }
       },
-      "Microsoft.TestPlatform.ObjectModel/18.12.0": {
+      "Microsoft.TestPlatform.ObjectModel/18.13.0": {
         "runtime": {
           "lib/net8.0/Microsoft.TestPlatform.CoreUtilities.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "18.1200.26.56015"
+            "fileVersion": "18.1300.26.60802"
           },
           "lib/net8.0/Microsoft.TestPlatform.PlatformAbstractions.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "18.1200.26.56015"
+            "fileVersion": "18.1300.26.60802"
           },
           "lib/net8.0/Microsoft.VisualStudio.TestPlatform.ObjectModel.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "18.1200.26.56015"
+            "fileVersion": "18.1300.26.60802"
           }
         },
         "resources": {
@@ -954,30 +954,30 @@
           "lib/net8.0/Microsoft.VisualStudio.TestPlatform.ObjectModel.dll": {}
         }
       },
-      "Microsoft.TestPlatform.TestHost/18.12.0": {
+      "Microsoft.TestPlatform.TestHost/18.13.0": {
         "dependencies": {
-          "Microsoft.TestPlatform.ObjectModel": "18.12.0"
+          "Microsoft.TestPlatform.ObjectModel": "18.13.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.TestPlatform.CommunicationUtilities.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "18.1200.26.56015"
+            "fileVersion": "18.1300.26.60802"
           },
           "lib/net8.0/Microsoft.TestPlatform.CrossPlatEngine.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "18.1200.26.56015"
+            "fileVersion": "18.1300.26.60802"
           },
           "lib/net8.0/Microsoft.TestPlatform.Utilities.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "18.1200.26.56015"
+            "fileVersion": "18.1300.26.60802"
           },
           "lib/net8.0/Microsoft.VisualStudio.TestPlatform.Common.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "18.1200.26.56015"
+            "fileVersion": "18.1300.26.60802"
           },
           "lib/net8.0/testhost.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "18.1200.26.56015"
+            "fileVersion": "18.1300.26.60802"
           }
         },
         "resources": {
@@ -3601,12 +3601,12 @@
       "path": "microsoft.bcl.cryptography/10.0.2",
       "hashPath": "microsoft.bcl.cryptography.10.0.2.nupkg.sha512"
     },
-    "Microsoft.CodeCoverage/18.12.0": {
+    "Microsoft.CodeCoverage/18.13.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-OhOPSaCAQhBJgXF1OrX0uK3eTkwZ1XnM44iGLZplYgKrmgKzQUdv9xtGGaE568RuQ738TlrTJ3pm9aWL5FH7iw==",
-      "path": "microsoft.codecoverage/18.12.0",
-      "hashPath": "microsoft.codecoverage.18.12.0.nupkg.sha512"
+      "sha512": "sha512-O8AU4DCcO3P0PTkdW5lmXLwvYhF0Kv9EyDZTmNRxhlZuRUEcZxVlvOIlASW9zSMiQT6UPgsqdKFqo+pcKIMRfg==",
+      "path": "microsoft.codecoverage/18.13.0",
+      "hashPath": "microsoft.codecoverage.18.13.0.nupkg.sha512"
     },
     "Microsoft.Data.SqlClient/6.1.1": {
       "type": "package",
@@ -3734,12 +3734,12 @@
       "path": "microsoft.identitymodel.tokens/8.19.2",
       "hashPath": "microsoft.identitymodel.tokens.8.19.2.nupkg.sha512"
     },
-    "Microsoft.NET.Test.Sdk/18.12.0": {
+    "Microsoft.NET.Test.Sdk/18.13.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-MdVkskM2ZCKSlNts5DIbz9MZidX7SwcXKBoBqY4XT91b30hAwC8PkjWbdGKRak6BKAD1BQqaZnh/SD0AJGoDCQ==",
-      "path": "microsoft.net.test.sdk/18.12.0",
-      "hashPath": "microsoft.net.test.sdk.18.12.0.nupkg.sha512"
+      "sha512": "sha512-YuUKyZeUpli+YIYAHEEp4G4LzAAL5YtiQtIk6ZugaGIq0T1VHC/kMlu/gCsP3+bIPR9nGy9tRCyLrcx3BhR/hQ==",
+      "path": "microsoft.net.test.sdk/18.13.0",
+      "hashPath": "microsoft.net.test.sdk.18.13.0.nupkg.sha512"
     },
     "Microsoft.OpenApi/2.12.0": {
       "type": "package",
@@ -3755,19 +3755,19 @@
       "path": "microsoft.sqlserver.server/1.0.0",
       "hashPath": "microsoft.sqlserver.server.1.0.0.nupkg.sha512"
     },
-    "Microsoft.TestPlatform.ObjectModel/18.12.0": {
+    "Microsoft.TestPlatform.ObjectModel/18.13.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-ilT2o4v/c1joLgsfzS4dYQ71bWAy/RsA6fBY7f5OEUpUsUhwIzoliGeXdS3yctWuy4NZyuSVlO7dPX4ed7R06A==",
-      "path": "microsoft.testplatform.objectmodel/18.12.0",
-      "hashPath": "microsoft.testplatform.objectmodel.18.12.0.nupkg.sha512"
+      "sha512": "sha512-frrT68FSqHP+wHDF6AoOflZwmfCstO2psxu6qhvY3K4F5ewvf02OrQ+Yy25kBQGy4SPQ/d24kVOZxy9i/9/NtQ==",
+      "path": "microsoft.testplatform.objectmodel/18.13.0",
+      "hashPath": "microsoft.testplatform.objectmodel.18.13.0.nupkg.sha512"
     },
-    "Microsoft.TestPlatform.TestHost/18.12.0": {
+    "Microsoft.TestPlatform.TestHost/18.13.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-WTT912JUqmFa2BkCeXPkMCUpbYOqsbeRfRJdhaIQROx49iokgnGPAlKvXmHWKC9nJwWrHwSQfR+k+Qn7NCxfzw==",
-      "path": "microsoft.testplatform.testhost/18.12.0",
-      "hashPath": "microsoft.testplatform.testhost.18.12.0.nupkg.sha512"
+      "sha512": "sha512-XvZpGSw5K8plUz7/FtT9VBb3BKuIr7bvJDLch7ADaG1wuQD4B309zC1sFulSbfYyYXKG9MLqM9ZgL1ForYorAw==",
+      "path": "microsoft.testplatform.testhost/18.13.0",
+      "hashPath": "microsoft.testplatform.testhost.18.13.0.nupkg.sha512"
     },
     "Moq/4.21.0": {
       "type": "package",
