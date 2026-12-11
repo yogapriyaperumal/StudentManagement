@@ -46,6 +46,9 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<JwtService>();
 
 builder.Services.AddScoped<AdminSeeder>();
+builder.Services.AddScoped<ICartRepository, CartRepository>();
+builder.Services.AddScoped<ICartService, CartService>();
+
 // Read JWT settings
 var jwtSettings = builder.Configuration
     .GetSection("Jwt")
