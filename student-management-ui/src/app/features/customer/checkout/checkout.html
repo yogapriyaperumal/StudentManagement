@@ -1,0 +1,66 @@
+<h2>Checkout</h2>
+
+<form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+
+  <div>
+    <label for="shippingAddress">Shipping Address</label>
+
+    <textarea
+      id="shippingAddress"
+      formControlName="shippingAddress"
+      placeholder="Enter your complete shipping address">
+    </textarea>
+
+    @if (
+      checkoutForm.controls.shippingAddress.touched &&
+      checkoutForm.controls.shippingAddress.hasError('required')
+    ) {
+      <p>Shipping address is required.</p>
+    }
+
+    @if (
+      checkoutForm.controls.shippingAddress.touched &&
+      checkoutForm.controls.shippingAddress.hasError('minlength')
+    ) {
+      <p>Address must contain at least 10 characters.</p>
+    }
+
+    @if (
+      checkoutForm.controls.shippingAddress.touched &&
+      checkoutForm.controls.shippingAddress.hasError('maxlength')
+    ) {
+      <p>Address cannot exceed 500 characters.</p>
+    }
+  </div>
+
+  <div>
+    <label for="paymentMethod">Payment Method</label>
+
+    <select id="paymentMethod" formControlName="paymentMethod">
+      <option [ngValue]="paymentMethods.CashOnDelivery">
+        Cash on Delivery
+      </option>
+
+      <option [ngValue]="paymentMethods.Card">
+        Card
+      </option>
+
+      <option [ngValue]="paymentMethods.UPI">
+        UPI
+      </option>
+    </select>
+  </div>
+
+  @if (errorMessage) {
+    <p>{{ errorMessage }}</p>
+  }
+
+  @if (successMessage) {
+    <p>{{ successMessage }}</p>
+  }
+
+  <button type="submit" [disabled]="isSubmitting">
+    {{ isSubmitting ? 'Placing Order...' : 'Place Order' }}
+  </button>
+
+</form>
