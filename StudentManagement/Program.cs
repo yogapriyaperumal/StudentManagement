@@ -8,6 +8,7 @@ using StudentManagement.Data;
 using StudentManagement.Models;
 using StudentManagement.Repositories;
 using StudentManagement.Services;
+using StudentManagement.Services.Orders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -48,7 +49,8 @@ builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<AdminSeeder>();
 builder.Services.AddScoped<ICartRepository, CartRepository>();
 builder.Services.AddScoped<ICartService, CartService>();
-
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IOrderService, OrderService>();
 // Read JWT settings
 var jwtSettings = builder.Configuration
     .GetSection("Jwt")
