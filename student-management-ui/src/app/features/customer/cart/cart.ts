@@ -1,9 +1,10 @@
 
 import { Component, OnInit, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+
 import { CartService } from '../../../services/cart.service';
 import { Cart as CartModel } from '../../../models/cart';
 import { CartItem } from '../../../models/cart-item';
-import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-cart',
@@ -14,6 +15,7 @@ import { RouterLink } from '@angular/router';
 export class Cart implements OnInit {
 
   private cartService = inject(CartService);
+  private router = inject(Router);
 
   cart: CartModel | null = null;
   loading = false;
@@ -72,5 +74,13 @@ export class Cart implements OnInit {
         this.error = err.error?.message ?? 'Unable to remove item.';
       }
     });
+  }
+
+  goToCheckout(): void {
+    if (!this.cart || this.cart.items.length === 0) {
+      return;
+    }
+
+    this.router.navigate(['/customer/checkout']);
   }
 }

@@ -34,8 +34,7 @@
             <button
               type="button"
               [disabled]="item.quantity <= 1"
-              (click)="updateQuantity(item, item.quantity - 1)"
-            >
+              (click)="updateQuantity(item, item.quantity - 1)">
               -
             </button>
 
@@ -44,8 +43,7 @@
             <button
               type="button"
               [disabled]="item.quantity >= 100"
-              (click)="updateQuantity(item, item.quantity + 1)"
-            >
+              (click)="updateQuantity(item, item.quantity + 1)">
               +
             </button>
           </td>
@@ -55,8 +53,7 @@
           <td>
             <button
               type="button"
-              (click)="removeItem(item)"
-            >
+              (click)="removeItem(item)">
               Remove
             </button>
           </td>
@@ -67,6 +64,12 @@
 
   <h3>Total Items: {{ cart.totalItems }}</h3>
   <h3>Total Amount: ₹{{ cart.totalAmount }}</h3>
+
+  <button
+    type="button"
+    (click)="goToCheckout()">
+    Proceed to Checkout
+  </button>
 
 } @else {
   <p>Your shopping cart is empty.</p>
