@@ -1,4 +1,8 @@
+
 <h2>Product Management</h2>
+
+<!-- Product create / update form -->
+<h3>{{ editId === null ? 'Add Product' : 'Edit Product' }}</h3>
 
 <form (ngSubmit)="saveProduct()">
   <p>
@@ -66,44 +70,153 @@
 </form>
 
 @if (error) {
-  <p>{{ error }}</p>
+  <p style="color: red">{{ error }}</p>
 }
 
+<hr />
+
+<!-- Product search and filters -->
+<h3>Search Products</h3>
+
+<form (ngSubmit)="applyFilters()">
+
+  <p>
+    <label>Search by Product Name</label>
+    <input
+      name="searchTerm"
+      [(ngModel)]="searchTerm"
+      placeholder="Enter product name"
+    />
+  </p>
+
+  <p>
+    <label>Category Filter</label>
+    <select name="filterCategoryId" [(ngModel)]="filterCategoryId">
+      <option [ngValue]="null">All Categories</option>
+      @for (category of categories; track category.categoryId) {
+        <option [ngValue]="category.categoryId">
+          {{ category.categoryName }}
+        </option>
+      }
+    </select>
+  </p>
+
+  <p>
+    <label>Minimum Price</label>
+    <input
+      type="number"
+      name="minPrice"
+      [(ngModel)]="minPrice"
+      min="0"
+    />
+  </p>
+
+  <p>
+    <label>Maximum Price</label>
+    <input
+      type="number"
+      name="maxPrice"
+      [(ngModel)]="maxPrice"
+      min="0"
+    />
+  </p>
+
+  <p>
+    <label>Sort By</label>
+    <select name="sortBy" [(ngModel)]="sortBy">
+      <option value="name">Product Name</option>
+      <option value="price">Price</option>
+    </select>
+  </p>
+
+  <p>
+    <label>Sort Order</label>
+    <select name="sortOrder" [(ngModel)]="sortOrder">
+      <option value="asc">Ascending</option>
+      <option value="desc">Descending</option>
+    </select>
+  </p>
+
+  <button type="submit">Search / Apply Filters</button>
+  <button type="button" (click)="clearFilters()">Clear Filters</button>
+
+</form>
+
+<hr />
+
+<!-- Product list -->
 <h3>Product List</h3>
 
-<table border="1" cellpadding="8">
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Product</th>
-      <th>Description</th>
-      <th>Price</th>
-      <th>Stock</th>
-      <th>Category</th>
-      <th>Actions</th>
-    </tr>
-  </thead>
+@if (loading) {
+  <p>Loading products...</p>
+} @else {
+  <p>Total Products: {{ totalCount }}</p>
 
-  <tbody>
-    @for (product of products; track product.productId) {
+  <table border="1" cellpadding="8">
+    <thead>
       <tr>
-        <td>{{ product.productId }}</td>
-        <td>{{ product.productName }}</td>
-        <td>{{ product.description }}</td>
-        <td>{{ product.price }}</td>
-        <td>{{ product.stockQuantity }}</td>
-        <td>{{ product.categoryName }}</td>
-        <td>
-          <button type="button" (click)="editProduct(product)">Edit</button>
-          <button type="button" (click)="deleteProduct(product.productId)">
-            Delete
-          </button>
-        </td>
+        <th>ID</th>
+        <th>Product</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Category</th>
+        <th>Actions</th>
       </tr>
-    } @empty {
-      <tr>
-        <td colspan="7">No products found.</td>
-      </tr>
-    }
-  </tbody>
-</table>
+    </thead>
+
+    <tbody>
+      @for (product of products; track product.productId) {
+        <tr>
+          <td>{{ product.productId }}</td>
+          <td>{{ product.productName }}</td>
+          <td>{{ product.description }}</td>
+          <td>{{ product.price }}</td>
+          <td>{{ product.stockQuantity }}</td>
+          <td>{{ product.categoryName }}</td>
+          <td>
+            <button type="button" (click)="editProduct(product)">
+              Edit
+            </button>
+
+            <button
+              type="button"
+              (click)="deleteProduct(product.productId)"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7">No products found.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+
+<!-- Pagination -->
+@if (totalPages > 0) {
+  <div>
+    <p>
+      Page {{ pageNumber }} of {{ totalPages }}
+    </p>
+
+    <button
+      type="button"
+      [disabled]="!hasPreviousPage || loading"
+      (click)="goToPage(pageNumber - 1)"
+    >
+      Previous
+    </button>
+
+    <button
+      type="button"
+      [disabled]="!hasNextPage || loading"
+      (click)="goToPage(pageNumber + 1)"
+    >
+      Next
+    </button>
+  </div>
+}
