@@ -18,6 +18,9 @@ public class AppDbContext : DbContext
     public DbSet<User> Users { get; set; }
     public DbSet<Cart> Carts { get; set; }
     public DbSet<CartItem> CartItems { get; set; }
+    public DbSet<Order> Orders { get; set; }
+    public DbSet<OrderItem> OrderItems { get; set; }
+    public DbSet<Payment> Payments { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -190,6 +193,144 @@ public class AppDbContext : DbContext
                   .WithMany()
                   .HasForeignKey(ci => ci.ProductId)
                   .OnDelete(DeleteBehavior.Restrict);
+        });
+        // Order configuration
+        modelBuilder.Entity<Order>(entity =>
+        {
+            entity.HasKey(o => o.OrderId);
+
+            entity.Property(o => o.TotalAmount)
+                .HasColumnType("decimal(10,2)")
+                .IsRequired();
+
+            entity.Property(o => o.ShippingAddress)
+                .HasColumnType("varchar(500)")
+                .IsRequired();
+
+            entity.Property(o => o.Status)
+                .HasConversion<string>()
+                .HasColumnType("varchar(20)")
+                .IsRequired();
+
+            entity.Property(o => o.OrderDate)
+                .HasColumnType("datetime2")
+                .HasDefaultValueSql("GETDATE()");
+
+            entity.ToTable(table =>
+            {
+                table.HasCheckConstraint(
+                    "CK_Orders_TotalAmount",
+                    "[TotalAmount] > 0");
+
+                table.HasCheckConstraint(
+                    "CK_Orders_Status",
+                    "[Status] IN ('Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled')");
+            });
+
+            entity.HasOne(o => o.User)
+                .WithMany()
+                .HasForeignKey(o => o.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(o => o.UserId);
+            entity.HasIndex(o => o.OrderDate);
+        });
+        // OrderItem configuration
+        modelBuilder.Entity<OrderItem>(entity =>
+        {
+            entity.HasKey(oi => oi.OrderItemId);
+
+            entity.Property(oi => oi.ProductName)
+                .HasColumnType("varchar(150)")
+                .IsRequired();
+
+            entity.Property(oi => oi.UnitPrice)
+                .HasColumnType("decimal(10,2)")
+                .IsRequired();
+
+            entity.Property(oi => oi.Subtotal)
+                .HasColumnType("decimal(10,2)")
+                .IsRequired();
+
+            entity.ToTable(table =>
+            {
+                table.HasCheckConstraint(
+                    "CK_OrderItems_Quantity",
+                    "[Quantity] > 0");
+
+                table.HasCheckConstraint(
+                    "CK_OrderItems_UnitPrice",
+                    "[UnitPrice] > 0");
+
+                table.HasCheckConstraint(
+                    "CK_OrderItems_Subtotal",
+                    "[Subtotal] > 0");
+            });
+
+            entity.HasOne(oi => oi.Order)
+                .WithMany(o => o.OrderItems)
+                .HasForeignKey(oi => oi.OrderId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(oi => oi.Product)
+                .WithMany()
+                .HasForeignKey(oi => oi.ProductId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasIndex(oi => oi.OrderId);
+            entity.HasIndex(oi => oi.ProductId);
+        });
+        // Payment configuration
+        modelBuilder.Entity<Payment>(entity =>
+        {
+            entity.HasKey(p => p.PaymentId);
+
+            entity.HasIndex(p => p.OrderId)
+                .IsUnique();
+
+            entity.Property(p => p.Amount)
+                .HasColumnType("decimal(10,2)")
+                .IsRequired();
+
+            entity.Property(p => p.PaymentMethod)
+                .HasConversion<string>()
+                .HasColumnType("varchar(30)")
+                .IsRequired();
+
+            entity.Property(p => p.Status)
+                .HasConversion<string>()
+                .HasColumnType("varchar(20)")
+                .IsRequired();
+
+            entity.Property(p => p.TransactionReference)
+                .HasColumnType("varchar(100)");
+
+            entity.Property(p => p.CreatedAt)
+                .HasColumnType("datetime2")
+                .HasDefaultValueSql("GETDATE()");
+
+            entity.Property(p => p.PaymentDate)
+                .HasColumnType("datetime2");
+
+            entity.ToTable(table =>
+            {
+                table.HasCheckConstraint(
+                    "CK_Payments_Amount",
+                    "[Amount] > 0");
+
+                table.HasCheckConstraint(
+                    "CK_Payments_Status",
+                    "[Status] IN ('Pending', 'Successful', 'Failed', 'Refunded')");
+
+                table.HasCheckConstraint(
+                    "CK_Payments_Method",
+                    "[PaymentMethod] IN ('CashOnDelivery', 'Card', 'UPI')");
+            });
+
+            entity.HasOne(p => p.Order)
+                .WithOne(o => o.Payment)
+                .HasForeignKey<Payment>(p => p.OrderId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }
