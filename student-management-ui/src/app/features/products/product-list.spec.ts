@@ -1,3 +1,4 @@
+
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
@@ -7,13 +8,14 @@ import { ProductService } from './../../services/product.service';
 import { CategoryService } from './../../services/category.service';
 import { Product } from './../../models/product';
 import { Category } from './../../models/category';
+import { PagedProductResponse } from './../../models/paged-product-response';
 
 describe('ProductList', () => {
   let component: ProductList;
   let fixture: ComponentFixture<ProductList>;
 
   let productService: {
-    getAll: ReturnType<typeof vi.fn>;
+    search: ReturnType<typeof vi.fn>;
     create: ReturnType<typeof vi.fn>;
     update: ReturnType<typeof vi.fn>;
     delete: ReturnType<typeof vi.fn>;
@@ -38,9 +40,19 @@ describe('ProductList', () => {
     categoryName: 'Electronics'
   };
 
+  const mockPagedResponse: PagedProductResponse = {
+    products: [mockProduct],
+    totalCount: 1,
+    pageNumber: 1,
+    pageSize: 5,
+    totalPages: 1,
+    hasPreviousPage: false,
+    hasNextPage: false
+  };
+
   beforeEach(() => {
     productService = {
-      getAll: vi.fn().mockReturnValue(of([mockProduct])),
+      search: vi.fn().mockReturnValue(of(mockPagedResponse)),
       create: vi.fn().mockReturnValue(of(mockProduct)),
       update: vi.fn().mockReturnValue(of(void 0)),
       delete: vi.fn().mockReturnValue(of(void 0))
@@ -68,8 +80,9 @@ describe('ProductList', () => {
   });
 
   it('should load products during initialization', () => {
-    expect(productService.getAll).toHaveBeenCalled();
+    expect(productService.search).toHaveBeenCalled();
     expect(component.products).toEqual([mockProduct]);
+    expect(component.totalCount).toBe(1);
   });
 
   it('should load categories during initialization', () => {
@@ -108,7 +121,9 @@ describe('ProductList', () => {
       stockQuantity: 10,
       categoryId: 1
     });
+
     expect(component.productName).toBe('');
+    expect(productService.search).toHaveBeenCalledTimes(2);
   });
 
   it('should update an existing product', () => {
@@ -128,6 +143,7 @@ describe('ProductList', () => {
       stockQuantity: 8,
       categoryId: 1
     });
+
     expect(component.editId).toBeNull();
   });
 
@@ -149,13 +165,14 @@ describe('ProductList', () => {
   });
 
   it('should show an error when loading products fails', () => {
-    productService.getAll.mockReturnValue(
+    productService.search.mockReturnValue(
       throwError(() => new Error('Server error'))
     );
 
     component.loadProducts();
 
     expect(component.error).toBe('Unable to load products.');
+    expect(component.loading).toBe(false);
   });
 
   it('should show an error when saving a product fails', () => {
