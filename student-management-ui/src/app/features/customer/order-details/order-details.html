@@ -1,0 +1,68 @@
+<h2>Order Details</h2>
+
+@if (isLoading) {
+  <p>Loading order details...</p>
+}
+
+@if (errorMessage) {
+  <p>{{ errorMessage }}</p>
+}
+
+@if (order; as currentOrder) {
+
+  <section>
+    <h3>Order #{{ currentOrder.orderId }}</h3>
+
+    <p>
+      Order Date: {{ currentOrder.orderDate | date:'medium' }}
+    </p>
+
+    <p>
+      Status: {{ orderStatus[currentOrder.status] }}
+    </p>
+
+    <h3>Shipping Address</h3>
+    <p>{{ currentOrder.shippingAddress }}</p>
+
+    <h3>Order Items</h3>
+
+    @for (item of currentOrder.items; track item.orderItemId) {
+      <div>
+        <h4>{{ item.productName }}</h4>
+
+        <p>
+          Unit Price: {{ item.unitPrice | currency:'INR' }}
+        </p>
+
+        <p>Quantity: {{ item.quantity }}</p>
+
+        <p>
+          Subtotal: {{ item.subtotal | currency:'INR' }}
+        </p>
+      </div>
+
+      <hr>
+    }
+
+    <h3>Payment Information</h3>
+
+    <p>
+      Payment Method: {{ currentOrder.paymentMethod }}
+    </p>
+
+    <p>
+      Payment Status: {{ paymentStatus[currentOrder.paymentStatus] }}
+    </p>
+
+    <p>
+      Transaction Reference:
+      {{ currentOrder.transactionReference || 'Not available' }}
+    </p>
+
+    <h3>
+      Total Amount: {{ currentOrder.totalAmount | currency:'INR' }}
+    </h3>
+
+    <button (click)="goBack()">Back to Orders</button>
+  </section>
+}

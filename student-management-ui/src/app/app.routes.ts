@@ -6,6 +6,9 @@ import { Login } from './features/auth/login/login';
 
 import { authGuard } from './core/auth/auth.guard';
 import { roleGuard } from './core/auth/role.guard';
+import { Checkout } from './features/customer/checkout/checkout';
+import { Orders } from './features/customer/orders/orders';
+import { OrderDetails } from './features/customer/order-details/order-details';
 
 export const routes: Routes = [
   {
@@ -101,5 +104,23 @@ export const routes: Routes = [
   {
     path: '**',
     redirectTo: 'login'
-  }
+  },
+  {
+  path: 'customer/checkout',
+  component: Checkout,
+  canActivate: [authGuard, roleGuard],
+  data: { role: 'Customer' }
+  },
+  {
+  path: 'customer/orders',
+  component: Orders,
+  canActivate: [authGuard, roleGuard],
+  data: { role: 'Customer' }
+},
+{
+  path: 'customer/orders/:id',
+  component: OrderDetails,
+  canActivate: [authGuard, roleGuard],
+  data: { role: 'Customer' }
+}
 ];

@@ -1,0 +1,52 @@
+<h2>My Orders</h2>
+
+@if (isLoading) {
+  <p>Loading your orders...</p>
+}
+
+@if (errorMessage) {
+  <p>{{ errorMessage }}</p>
+}
+
+@if (!isLoading && orders.length === 0 && !errorMessage) {
+  <p>You have not placed any orders yet.</p>
+}
+
+@if (!isLoading && orders.length > 0) {
+  @for (order of orders; track order.orderId) {
+    <section>
+      <h3>Order #{{ order.orderId }}</h3>
+
+      <p>
+        Date: {{ order.orderDate | date:'medium' }}
+      </p>
+
+      <p>
+        Total: {{ order.totalAmount | currency:'INR' }}
+      </p>
+
+      <p>
+        Order Status: {{ orderStatus[order.status] }}
+      </p>
+
+      <p>
+        Payment Status: {{ paymentStatus[order.paymentStatus] }}
+      </p>
+
+      <button (click)="viewOrder(order.orderId)">
+        View Details
+      </button>
+
+      @if (
+        order.status === orderStatus.Pending ||
+        order.status === orderStatus.Confirmed
+      ) {
+        <button (click)="cancelOrder(order.orderId)">
+          Cancel Order
+        </button>
+      }
+    </section>
+
+    <hr>
+  }
+}
