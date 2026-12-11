@@ -4,6 +4,13 @@ import {
   HttpClientTestingModule,
   HttpTestingController
 } from '@angular/common/http/testing';
+import {
+  describe,
+  it,
+  expect,
+  beforeEach,
+  afterEach
+} from 'vitest';
 
 import { CartService } from './cart.service';
 import { environment } from '../../environments/environment';
