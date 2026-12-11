@@ -9,4 +9,5 @@ public interface IProductService
     Task<ProductResponseDto> CreateAsync(ProductCreateDto dto);
     Task<bool> UpdateAsync(int id, ProductCreateDto dto);
     Task<bool> DeleteAsync(int id);
+    Task<PagedProductResponseDto> SearchAsync(ProductSearchDto dto);
 }

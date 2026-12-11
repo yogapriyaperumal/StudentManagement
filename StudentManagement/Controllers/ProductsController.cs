@@ -71,4 +71,19 @@ public class ProductsController : ControllerBase
         var deleted = await _service.DeleteAsync(id);
         return deleted ? NoContent() : NotFound();
     }
+    // Both Admin and Customer can search products
+    [HttpGet("search")]
+    public async Task<IActionResult> Search(
+        [FromQuery] ProductSearchDto dto)
+    {
+        try
+        {
+            var result = await _service.SearchAsync(dto);
+            return Ok(result);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
 }
