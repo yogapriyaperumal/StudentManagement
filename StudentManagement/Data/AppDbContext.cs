@@ -16,6 +16,8 @@ public class AppDbContext : DbContext
     public DbSet<Category> Categories { get; set; }
     public DbSet<Product> Products { get; set; }
     public DbSet<User> Users { get; set; }
+    public DbSet<Cart> Carts { get; set; }
+    public DbSet<CartItem> CartItems { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -136,6 +138,58 @@ public class AppDbContext : DbContext
 
             entity.Property(u => u.IsActive)
                 .HasDefaultValue(true);
+        });
+        // Cart configuration
+        modelBuilder.Entity<Cart>(entity =>
+        {
+            entity.HasKey(c => c.CartId);
+
+            entity.HasIndex(c => c.UserId)
+                  .IsUnique();
+
+            entity.Property(c => c.CreatedAt)
+                  .HasDefaultValueSql("GETDATE()");
+
+            entity.HasOne(c => c.User)
+                  .WithOne()
+                  .HasForeignKey<Cart>(c => c.UserId)
+                  .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // CartItem configuration
+        modelBuilder.Entity<CartItem>(entity =>
+        {
+            entity.HasKey(ci => ci.CartItemId);
+
+            entity.HasIndex(ci => new { ci.CartId, ci.ProductId })
+                  .IsUnique();
+
+            entity.HasIndex(ci => ci.CartId);
+
+            entity.HasIndex(ci => ci.ProductId);
+
+            entity.Property(ci => ci.Quantity)
+                  .IsRequired();
+
+            entity.Property(ci => ci.AddedAt)
+                  .HasDefaultValueSql("GETDATE()");
+
+            entity.ToTable(table =>
+            {
+                table.HasCheckConstraint(
+                    "CK_CartItems_Quantity",
+                    "[Quantity] > 0");
+            });
+
+            entity.HasOne(ci => ci.Cart)
+                  .WithMany(c => c.CartItems)
+                  .HasForeignKey(ci => ci.CartId)
+                  .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(ci => ci.Product)
+                  .WithMany()
+                  .HasForeignKey(ci => ci.ProductId)
+                  .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }
