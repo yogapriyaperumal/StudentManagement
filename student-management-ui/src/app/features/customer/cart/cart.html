@@ -1,0 +1,77 @@
+
+<h2>My Shopping Cart</h2>
+
+@if (successMessage) {
+  <p style="color: green">{{ successMessage }}</p>
+}
+
+@if (error) {
+  <p style="color: red">{{ error }}</p>
+}
+
+@if (loading) {
+  <p>Loading cart...</p>
+} @else if (cart && cart.items.length > 0) {
+
+  <table border="1" cellpadding="10">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (item of cart.items; track item.cartItemId) {
+        <tr>
+          <td>{{ item.productName }}</td>
+          <td>₹{{ item.price }}</td>
+
+          <td>
+            <button
+              type="button"
+              [disabled]="item.quantity <= 1"
+              (click)="updateQuantity(item, item.quantity - 1)"
+            >
+              -
+            </button>
+
+            {{ item.quantity }}
+
+            <button
+              type="button"
+              [disabled]="item.quantity >= 100"
+              (click)="updateQuantity(item, item.quantity + 1)"
+            >
+              +
+            </button>
+          </td>
+
+          <td>₹{{ item.subtotal }}</td>
+
+          <td>
+            <button
+              type="button"
+              (click)="removeItem(item)"
+            >
+              Remove
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <h3>Total Items: {{ cart.totalItems }}</h3>
+  <h3>Total Amount: ₹{{ cart.totalAmount }}</h3>
+
+} @else {
+  <p>Your shopping cart is empty.</p>
+}
+
+<p>
+  <a routerLink="/customer/products">Continue Shopping</a>
+</p>

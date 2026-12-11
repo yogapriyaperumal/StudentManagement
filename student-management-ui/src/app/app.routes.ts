@@ -8,7 +8,6 @@ import { authGuard } from './core/auth/auth.guard';
 import { roleGuard } from './core/auth/role.guard';
 
 export const routes: Routes = [
-  // Public routes
   {
     path: 'register',
     component: Register
@@ -18,7 +17,7 @@ export const routes: Routes = [
     component: Login
   },
 
-  // Admin portal - lazy loaded
+  // Admin portal
   {
     path: 'admin',
     canActivate: [authGuard, roleGuard],
@@ -53,7 +52,7 @@ export const routes: Routes = [
     ]
   },
 
-  // Customer portal - lazy loaded
+  // Customer portal
   {
     path: 'customer',
     canActivate: [authGuard, roleGuard],
@@ -82,13 +81,18 @@ export const routes: Routes = [
       {
         path: 'products',
         loadComponent: () =>
-          import('./features/products/product-list')
-            .then(m => m.ProductList)
+          import('./features/customer/customer-product-catalogue/customer-product-catalogue')
+            .then(m => m.CustomerProductCatalogue)
+      },
+      {
+        path: 'cart',
+        loadComponent: () =>
+          import('./features/customer/cart/cart')
+            .then(m => m.Cart)
       }
     ]
   },
 
-  // Default route
   {
     path: '',
     redirectTo: 'login',

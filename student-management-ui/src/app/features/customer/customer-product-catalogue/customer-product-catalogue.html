@@ -1,0 +1,131 @@
+
+<h2>Product Catalogue</h2>
+
+@if (successMessage) {
+  <p style="color: green">{{ successMessage }}</p>
+}
+
+@if (error) {
+  <p style="color: red">{{ error }}</p>
+}
+
+<!-- Search and filters -->
+<form (ngSubmit)="applyFilters()">
+
+  <p>
+    <label>Search Product</label>
+    <input
+      name="searchTerm"
+      [(ngModel)]="searchTerm"
+      placeholder="Search products..."
+    />
+  </p>
+
+  <p>
+    <label>Category</label>
+    <select name="categoryId" [(ngModel)]="categoryId">
+      <option [ngValue]="null">All Categories</option>
+      @for (category of categories; track category.categoryId) {
+        <option [ngValue]="category.categoryId">
+          {{ category.categoryName }}
+        </option>
+      }
+    </select>
+  </p>
+
+  <p>
+    <label>Minimum Price</label>
+    <input
+      type="number"
+      name="minPrice"
+      [(ngModel)]="minPrice"
+      min="0"
+    />
+  </p>
+
+  <p>
+    <label>Maximum Price</label>
+    <input
+      type="number"
+      name="maxPrice"
+      [(ngModel)]="maxPrice"
+      min="0"
+    />
+  </p>
+
+  <p>
+    <label>Sort By</label>
+    <select name="sortBy" [(ngModel)]="sortBy">
+      <option value="name">Product Name</option>
+      <option value="price">Price</option>
+    </select>
+  </p>
+
+  <p>
+    <label>Sort Order</label>
+    <select name="sortOrder" [(ngModel)]="sortOrder">
+      <option value="asc">Ascending</option>
+      <option value="desc">Descending</option>
+    </select>
+  </p>
+
+  <button type="submit">Apply Filters</button>
+  <button type="button" (click)="clearFilters()">Clear</button>
+
+</form>
+
+<hr />
+
+<p>Total Products: {{ totalCount }}</p>
+
+@if (loading) {
+  <p>Loading products...</p>
+} @else {
+  @for (product of products; track product.productId) {
+    <div style="border: 1px solid gray; padding: 12px; margin: 10px 0;">
+      <h3>{{ product.productName }}</h3>
+
+      <p>{{ product.description }}</p>
+      <p>Category: {{ product.categoryName }}</p>
+      <p>Price: ₹{{ product.price }}</p>
+      <p>Available Stock: {{ product.stockQuantity }}</p>
+
+      <button
+        type="button"
+        [disabled]="product.stockQuantity <= 0"
+        (click)="addToCart(product)"
+      >
+        {{ product.stockQuantity > 0 ? 'Add to Cart' : 'Out of Stock' }}
+      </button>
+    </div>
+  } @empty {
+    <p>No products found.</p>
+  }
+}
+
+<!-- Pagination -->
+@if (totalPages > 0) {
+  <div>
+    <p>Page {{ pageNumber }} of {{ totalPages }}</p>
+
+    <button
+      type="button"
+      [disabled]="!hasPreviousPage || loading"
+      (click)="goToPage(pageNumber - 1)"
+    >
+      Previous
+    </button>
+
+    <button
+      type="button"
+      [disabled]="!hasNextPage || loading"
+      (click)="goToPage(pageNumber + 1)"
+    >
+      Next
+    </button>
+  </div>
+}
+
+<p>
+  <a routerLink="/customer/cart">View Shopping Cart</a>
+</p>
