@@ -25,7 +25,6 @@ public class OrderService : IOrderService
         int userId,
         CreateOrderDto dto)
     {
-        // Start a database transaction
         await using var transaction =
             await _context.Database.BeginTransactionAsync();
 
@@ -43,7 +42,7 @@ public class OrderService : IOrderService
                     "Your cart is empty.");
             }
 
-            // Validate product stock and calculate total
+            // Validate stock and calculate total
             decimal totalAmount = 0;
 
             foreach (var cartItem in cart.CartItems)
@@ -74,7 +73,7 @@ public class OrderService : IOrderService
                 Status = OrderStatus.Pending
             };
 
-            // Create order items using database prices
+            // Create order items and update inventory
             foreach (var cartItem in cart.CartItems)
             {
                 var product = cartItem.Product!;
@@ -119,17 +118,39 @@ public class OrderService : IOrderService
 
             order.Payment = payment;
 
-            // Add the order through the repository
+            // Add order to the database context
             await _orderRepository.AddAsync(order);
 
-            // Clear the customer's cart
+            // Save once to generate the OrderId
+            await _context.SaveChangesAsync();
+
+            // Record stock deductions after OrderId is available
+            foreach (var item in order.OrderItems)
+            {
+                var product = cart.CartItems
+                    .Select(ci => ci.Product!)
+                    .First(p => p.ProductId == item.ProductId);
+
+                _context.InventoryTransactions.Add(
+                    new InventoryTransaction
+                    {
+                        ProductId = product.ProductId,
+                        QuantityChanged = -item.Quantity,
+                        StockAfterTransaction = product.StockQuantity,
+                        TransactionType = "Order",
+                        Notes = "Stock deducted during checkout",
+                        TransactionDate = DateTime.UtcNow,
+                        OrderId = order.OrderId
+                    });
+            }
+
+            // Clear customer's cart
             cart.CartItems.Clear();
             cart.UpdatedAt = DateTime.UtcNow;
 
-            // Save all changes together
+            // Save inventory transactions and cart changes
             await _context.SaveChangesAsync();
 
-            // Complete the transaction
             await transaction.CommitAsync();
 
             return MapToResponse(order);
@@ -184,6 +205,7 @@ public class OrderService : IOrderService
 
             if (order == null || order.UserId != userId)
             {
+                await transaction.RollbackAsync();
                 return false;
             }
 
@@ -191,15 +213,29 @@ public class OrderService : IOrderService
             if (order.Status != OrderStatus.Pending &&
                 order.Status != OrderStatus.Confirmed)
             {
+                await transaction.RollbackAsync();
                 return false;
             }
 
-            // Restore product stock
+            // Restore stock and record inventory transactions
             foreach (var item in order.OrderItems)
             {
                 if (item.Product != null)
                 {
                     item.Product.StockQuantity += item.Quantity;
+
+                    _context.InventoryTransactions.Add(
+                        new InventoryTransaction
+                        {
+                            ProductId = item.Product.ProductId,
+                            QuantityChanged = item.Quantity,
+                            StockAfterTransaction =
+                                item.Product.StockQuantity,
+                            TransactionType = "OrderCancellation",
+                            Notes = "Stock restored after order cancellation",
+                            TransactionDate = DateTime.UtcNow,
+                            OrderId = order.OrderId
+                        });
                 }
             }
 
