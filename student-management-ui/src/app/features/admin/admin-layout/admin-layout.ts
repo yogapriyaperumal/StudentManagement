@@ -1,3 +1,4 @@
+
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -12,11 +13,14 @@ import { AuthService } from '../../../core/auth/auth.service';
     <nav>
       <a routerLink="dashboard">Dashboard</a> |
       <a routerLink="categories">Categories</a> |
-      <a routerLink="products">Products</a>
+      <a routerLink="products">Products</a> |
+      <a routerLink="inventory">Inventory</a>
+
       <button (click)="logout()">Logout</button>
     </nav>
 
     <hr>
+
     <router-outlet></router-outlet>
   `
 })

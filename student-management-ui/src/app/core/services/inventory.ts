@@ -18,12 +18,12 @@ export class InventoryService {
 
   private readonly apiUrl = 'http://localhost:5063/api/inventory';
 
-  // Get all products with their stock information
+  // Get all inventory products
   getInventory(): Observable<InventoryProduct[]> {
     return this.http.get<InventoryProduct[]>(this.apiUrl);
   }
 
-  // Increase or decrease product stock
+  // Adjust product stock
   adjustStock(
     productId: number,
     request: StockAdjustmentRequest
@@ -34,7 +34,7 @@ export class InventoryService {
     );
   }
 
-  // Get stock transaction history for a product
+  // Get product transaction history
   getTransactionHistory(
     productId: number
   ): Observable<InventoryTransaction[]> {
