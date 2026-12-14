@@ -6,11 +6,9 @@ import { Login } from './features/auth/login/login';
 
 import { authGuard } from './core/auth/auth.guard';
 import { roleGuard } from './core/auth/role.guard';
-import { Checkout } from './features/customer/checkout/checkout';
-import { Orders } from './features/customer/orders/orders';
-import { OrderDetails } from './features/customer/order-details/order-details';
 
 export const routes: Routes = [
+  // Public routes
   {
     path: 'register',
     component: Register
@@ -28,6 +26,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/admin/admin-layout/admin-layout')
         .then(m => m.AdminLayout),
+
     children: [
       {
         path: '',
@@ -51,6 +50,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/products/product-list')
             .then(m => m.ProductList)
+      },
+      {
+        path: 'inventory',
+        loadComponent: () =>
+          import('./features/admin/inventory/inventory')
+            .then(m => m.Inventory)
       }
     ]
   },
@@ -63,6 +68,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/customer/customer-layout/customer-layout')
         .then(m => m.CustomerLayout),
+
     children: [
       {
         path: '',
@@ -92,35 +98,38 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/customer/cart/cart')
             .then(m => m.Cart)
+      },
+      {
+        path: 'checkout',
+        loadComponent: () =>
+          import('./features/customer/checkout/checkout')
+            .then(m => m.Checkout)
+      },
+      {
+        path: 'orders',
+        loadComponent: () =>
+          import('./features/customer/orders/orders')
+            .then(m => m.Orders)
+      },
+      {
+        path: 'orders/:id',
+        loadComponent: () =>
+          import('./features/customer/order-details/order-details')
+            .then(m => m.OrderDetails)
       }
     ]
   },
 
+  // Default route
   {
     path: '',
     redirectTo: 'login',
     pathMatch: 'full'
   },
+
+  // Unknown routes
   {
     path: '**',
     redirectTo: 'login'
-  },
-  {
-  path: 'customer/checkout',
-  component: Checkout,
-  canActivate: [authGuard, roleGuard],
-  data: { role: 'Customer' }
-  },
-  {
-  path: 'customer/orders',
-  component: Orders,
-  canActivate: [authGuard, roleGuard],
-  data: { role: 'Customer' }
-},
-{
-  path: 'customer/orders/:id',
-  component: OrderDetails,
-  canActivate: [authGuard, roleGuard],
-  data: { role: 'Customer' }
-}
+  }
 ];
