@@ -21,6 +21,7 @@ public class AppDbContext : DbContext
     public DbSet<Order> Orders { get; set; }
     public DbSet<OrderItem> OrderItems { get; set; }
     public DbSet<Payment> Payments { get; set; }
+    public DbSet<InventoryTransaction> InventoryTransactions { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -331,6 +332,41 @@ public class AppDbContext : DbContext
                 .WithOne(o => o.Payment)
                 .HasForeignKey<Payment>(p => p.OrderId)
                 .OnDelete(DeleteBehavior.Cascade);
+        });
+        // Inventory transaction configuration
+        modelBuilder.Entity<InventoryTransaction>(entity =>
+        {
+            entity.HasKey(i => i.InventoryTransactionId);
+
+            entity.Property(i => i.TransactionType)
+                .HasMaxLength(30)
+                .IsRequired();
+
+            entity.Property(i => i.Notes)
+                .HasMaxLength(300);
+
+            entity.Property(i => i.TransactionDate)
+                .HasColumnType("datetime2")
+                .IsRequired();
+
+            entity.HasCheckConstraint(
+                "CK_InventoryTransactions_QuantityChanged",
+                "[QuantityChanged] <> 0");
+
+            entity.HasCheckConstraint(
+                "CK_InventoryTransactions_StockAfterTransaction",
+                "[StockAfterTransaction] >= 0");
+
+            entity.HasOne(i => i.Product)
+                .WithMany()
+                .HasForeignKey(i => i.ProductId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(i => new
+            {
+                i.ProductId,
+                i.TransactionDate
+            });
         });
     }
 }

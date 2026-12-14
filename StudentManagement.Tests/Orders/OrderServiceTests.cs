@@ -425,6 +425,386 @@ public class OrderServiceTests
         Assert.NotNull(savedPayment.PaymentDate);
     }
 
+    [Fact]
+    public async Task CancelOrderAsync_ValidOrder_CancelsAndRestoresStock()
+    {
+        // Arrange: create SQLite database
+        using var connection =
+            new SqliteConnection("Data Source=:memory:");
+
+        await connection.OpenAsync();
+
+        var options = new DbContextOptionsBuilder<AppDbContext>()
+            .UseSqlite(connection)
+            .Options;
+
+        await using var context = new AppDbContext(options);
+
+        await context.Database.EnsureCreatedAsync();
+
+        // Create customer and category
+        var user = new User
+        {
+            FullName = "Cancel Customer",
+            Email = "cancel@test.com",
+            PasswordHash = "hashed-password",
+            Role = UserRole.Customer
+        };
+
+        var category = new Category
+        {
+            CategoryName = "Accessories"
+        };
+
+        context.Users.Add(user);
+        context.Categories.Add(category);
+
+        await context.SaveChangesAsync();
+
+        // Create product
+        var product = new Product
+        {
+            ProductName = "Mouse",
+            Price = 500,
+            StockQuantity = 10,
+            CategoryId = category.CategoryId
+        };
+
+        context.Products.Add(product);
+        await context.SaveChangesAsync();
+
+        // Create cart
+        var cart = new Cart
+        {
+            UserId = user.UserId,
+            CreatedAt = DateTime.UtcNow
+        };
+
+        context.Carts.Add(cart);
+        await context.SaveChangesAsync();
+
+        context.CartItems.Add(new CartItem
+        {
+            CartId = cart.CartId,
+            ProductId = product.ProductId,
+            Quantity = 2,
+            AddedAt = DateTime.UtcNow
+        });
+
+        await context.SaveChangesAsync();
+
+        var service = new OrderService(
+            context,
+            new OrderRepository(context));
+
+        // Create order first
+        var createdOrder = await service.CreateOrderAsync(
+            user.UserId,
+            new CreateOrderDto
+            {
+                ShippingAddress = "Chennai",
+                PaymentMethod = PaymentMethod.CashOnDelivery
+            });
+
+        // Verify stock after checkout
+        var productAfterCheckout =
+            await context.Products.FindAsync(product.ProductId);
+
+        Assert.Equal(8, productAfterCheckout!.StockQuantity);
+
+        // Act: cancel order
+        var cancelled = await service.CancelOrderAsync(
+            createdOrder.OrderId,
+            user.UserId);
+
+        // Assert
+        Assert.True(cancelled);
+
+        var savedOrder = await context.Orders
+            .Include(o => o.Payment)
+            .FirstAsync(o => o.OrderId == createdOrder.OrderId);
+
+        Assert.Equal(OrderStatus.Cancelled, savedOrder.Status);
+        Assert.Equal(PaymentStatus.Pending, savedOrder.Payment!.Status);
+
+        var restoredProduct =
+            await context.Products.FindAsync(product.ProductId);
+
+        Assert.Equal(10, restoredProduct!.StockQuantity);
+    }
+
+    [Fact]
+    public async Task CancelOrderAsync_ShippedOrder_ReturnsFalse()
+    {
+        // Arrange
+        using var connection =
+            new SqliteConnection("Data Source=:memory:");
+
+        await connection.OpenAsync();
+
+        var options = new DbContextOptionsBuilder<AppDbContext>()
+            .UseSqlite(connection)
+            .Options;
+
+        await using var context = new AppDbContext(options);
+
+        await context.Database.EnsureCreatedAsync();
+
+        var user = new User
+        {
+            FullName = "Shipped Customer",
+            Email = "shipped@test.com",
+            PasswordHash = "hashed-password",
+            Role = UserRole.Customer
+        };
+
+        context.Users.Add(user);
+        await context.SaveChangesAsync();
+
+        var order = new Order
+        {
+            UserId = user.UserId,
+            OrderDate = DateTime.UtcNow,
+            TotalAmount = 1500,
+            ShippingAddress = "Chennai",
+            Status = OrderStatus.Shipped
+        };
+
+        context.Orders.Add(order);
+        await context.SaveChangesAsync();
+
+        var service = new OrderService(
+            context,
+            new OrderRepository(context));
+
+        // Act
+        var result = await service.CancelOrderAsync(
+            order.OrderId,
+            user.UserId);
+
+        // Assert
+        Assert.False(result);
+
+        var savedOrder = await context.Orders
+            .FindAsync(order.OrderId);
+
+        Assert.Equal(OrderStatus.Shipped, savedOrder!.Status);
+    }
+
+    [Fact]
+    public async Task CancelOrderAsync_DeliveredOrder_ReturnsFalse()
+    {
+        // Arrange
+        using var connection =
+            new SqliteConnection("Data Source=:memory:");
+
+        await connection.OpenAsync();
+
+        var options = new DbContextOptionsBuilder<AppDbContext>()
+            .UseSqlite(connection)
+            .Options;
+
+        await using var context = new AppDbContext(options);
+
+        await context.Database.EnsureCreatedAsync();
+
+        var user = new User
+        {
+            FullName = "Delivered Customer",
+            Email = "delivered@test.com",
+            PasswordHash = "hashed-password",
+            Role = UserRole.Customer
+        };
+
+        context.Users.Add(user);
+        await context.SaveChangesAsync();
+
+        var order = new Order
+        {
+            UserId = user.UserId,
+            OrderDate = DateTime.UtcNow,
+            TotalAmount = 2000,
+            ShippingAddress = "Madurai",
+            Status = OrderStatus.Delivered
+        };
+
+        context.Orders.Add(order);
+        await context.SaveChangesAsync();
+
+        var service = new OrderService(
+            context,
+            new OrderRepository(context));
+
+        // Act
+        var result = await service.CancelOrderAsync(
+            order.OrderId,
+            user.UserId);
+
+        // Assert
+        Assert.False(result);
+
+        var savedOrder = await context.Orders
+            .FindAsync(order.OrderId);
+
+        Assert.Equal(OrderStatus.Delivered, savedOrder!.Status);
+    }
+
+    [Fact]
+    public async Task GetOrderByIdAsync_OtherUsersOrder_ReturnsNull()
+    {
+        // Arrange
+        using var connection =
+            new SqliteConnection("Data Source=:memory:");
+
+        await connection.OpenAsync();
+
+        var options = new DbContextOptionsBuilder<AppDbContext>()
+            .UseSqlite(connection)
+            .Options;
+
+        await using var context = new AppDbContext(options);
+
+        await context.Database.EnsureCreatedAsync();
+
+        var customerA = new User
+        {
+            FullName = "Customer A",
+            Email = "customerA@test.com",
+            PasswordHash = "hashed-password",
+            Role = UserRole.Customer
+        };
+
+        var customerB = new User
+        {
+            FullName = "Customer B",
+            Email = "customerB@test.com",
+            PasswordHash = "hashed-password",
+            Role = UserRole.Customer
+        };
+
+        context.Users.AddRange(customerA, customerB);
+        await context.SaveChangesAsync();
+
+        // Customer A owns this order
+        var order = new Order
+        {
+            UserId = customerA.UserId,
+            OrderDate = DateTime.UtcNow,
+            TotalAmount = 1500,
+            ShippingAddress = "Chennai",
+            Status = OrderStatus.Pending
+        };
+
+        context.Orders.Add(order);
+        await context.SaveChangesAsync();
+
+        var service = new OrderService(
+            context,
+            new OrderRepository(context));
+
+        // Act: Customer B tries to access Customer A's order
+        var result = await service.GetOrderByIdAsync(
+            order.OrderId,
+            customerB.UserId);
+
+        // Assert
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public async Task GetOrderHistoryAsync_ReturnsOnlyUsersOrdersInDescendingOrder()
+    {
+        // Arrange: create SQLite in-memory database
+        using var connection =
+            new SqliteConnection("Data Source=:memory:");
+
+        await connection.OpenAsync();
+
+        var options = new DbContextOptionsBuilder<AppDbContext>()
+            .UseSqlite(connection)
+            .Options;
+
+        await using var context = new AppDbContext(options);
+
+        await context.Database.EnsureCreatedAsync();
+
+        // Create two customers
+        var customerA = new User
+        {
+            FullName = "Customer A",
+            Email = "historyA@test.com",
+            PasswordHash = "hashed-password",
+            Role = UserRole.Customer
+        };
+
+        var customerB = new User
+        {
+            FullName = "Customer B",
+            Email = "historyB@test.com",
+            PasswordHash = "hashed-password",
+            Role = UserRole.Customer
+        };
+
+        context.Users.AddRange(customerA, customerB);
+        await context.SaveChangesAsync();
+
+        // Create orders for Customer A
+        var olderOrder = new Order
+        {
+            UserId = customerA.UserId,
+            OrderDate = new DateTime(2026, 12, 1),
+            TotalAmount = 1000,
+            ShippingAddress = "Chennai",
+            Status = OrderStatus.Delivered
+        };
+
+        var newerOrder = new Order
+        {
+            UserId = customerA.UserId,
+            OrderDate = new DateTime(2026, 12, 10),
+            TotalAmount = 2000,
+            ShippingAddress = "Madurai",
+            Status = OrderStatus.Confirmed
+        };
+
+        // Create an order for Customer B
+        var customerBOrder = new Order
+        {
+            UserId = customerB.UserId,
+            OrderDate = new DateTime(2026, 12, 11),
+            TotalAmount = 3000,
+            ShippingAddress = "Coimbatore",
+            Status = OrderStatus.Pending
+        };
+
+        context.Orders.AddRange(
+            olderOrder,
+            newerOrder,
+            customerBOrder);
+
+        await context.SaveChangesAsync();
+
+        var service = new OrderService(
+            context,
+            new OrderRepository(context));
+
+        // Act: retrieve Customer A's order history
+        var result = await service.GetOrderHistoryAsync(
+            customerA.UserId);
+
+        // Assert: Customer A should receive only two orders
+        Assert.Equal(2, result.Count);
+
+        // Assert: newest order should appear first
+        Assert.Equal(newerOrder.OrderId, result[0].OrderId);
+        Assert.Equal(olderOrder.OrderId, result[1].OrderId);
+
+        // Assert: Customer B's order must not appear
+        Assert.DoesNotContain(
+            result,
+            order => order.OrderId == customerBOrder.OrderId);
+    }
+
 
 
 }
