@@ -61,12 +61,20 @@ export class InventoryStateService {
 
   // Update a product in shared state
   updateProduct(updatedProduct: InventoryProduct): void {
-    this.inventorySignal.update(products =>
-      products.map(product =>
-        product.productId === updatedProduct.productId
-          ? updatedProduct
-          : product
-      )
+  this.inventorySignal.update(products => {
+    const exists = products.some(
+      p => p.productId === updatedProduct.productId
     );
-  }
+
+    if (exists) {
+      return products.map(p =>
+        p.productId === updatedProduct.productId
+          ? updatedProduct
+          : p
+      );
+    }
+
+    return [...products, updatedProduct];
+  });
+}
 }
