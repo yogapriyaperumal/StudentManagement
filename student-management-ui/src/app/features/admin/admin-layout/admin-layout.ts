@@ -8,21 +8,70 @@ import { AuthService } from '../../../core/auth/auth.service';
   standalone: true,
   imports: [RouterLink, RouterOutlet],
   template: `
-    <h1>Admin Portal</h1>
+    <header class="admin-header">
+      <h1>Admin Portal</h1>
 
-    <nav>
-      <a routerLink="dashboard">Dashboard</a> |
-      <a routerLink="categories">Categories</a> |
-      <a routerLink="products">Products</a> |
-      <a routerLink="inventory">Inventory</a>
+      <nav>
+        <a routerLink="dashboard" routerLinkActive="active">
+          Dashboard
+        </a>
 
-      <button (click)="logout()">Logout</button>
-    </nav>
+        <a routerLink="categories" routerLinkActive="active">
+          Categories
+        </a>
 
-    <hr>
+        <a routerLink="products" routerLinkActive="active">
+          Products
+        </a>
 
-    <router-outlet></router-outlet>
-  `
+        <a routerLink="inventory" routerLinkActive="active">
+          Inventory
+        </a>
+
+        <button (click)="logout()">Logout</button>
+      </nav>
+    </header>
+
+    <main>
+      <router-outlet></router-outlet>
+    </main>
+  `,
+  styles: [`
+    .admin-header {
+      padding: 20px;
+      background: #1e293b;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      margin-top: 15px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    nav a.active {
+      color: #60a5fa;
+      font-weight: bold;
+    }
+
+    nav button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    main {
+      padding: 20px;
+    }
+  `]
 })
 export class AdminLayout {
   private authService = inject(AuthService);
