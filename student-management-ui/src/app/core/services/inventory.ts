@@ -7,7 +7,7 @@ import {
   InventoryProduct,
   InventoryTransaction,
   StockAdjustmentRequest
-} from '../models/inventory';
+} from '../auth/models/inventory';
 
 @Injectable({
   providedIn: 'root'
