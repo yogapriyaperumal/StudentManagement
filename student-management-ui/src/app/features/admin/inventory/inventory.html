@@ -1,0 +1,192 @@
+
+<div class="inventory-container">
+
+  <div class="page-header">
+    <div>
+      <h1>Inventory Management</h1>
+      <p>Monitor product stock and manage stock movements.</p>
+    </div>
+
+    <button class="refresh-button"
+            (click)="inventoryState.loadInventory()">
+      Refresh
+    </button>
+  </div>
+
+  @if (inventoryState.loading()) {
+    <p>Loading inventory...</p>
+  }
+
+  @if (inventoryState.error()) {
+    <p class="error">{{ inventoryState.error() }}</p>
+  }
+
+  @if (message()) {
+    <p class="success">{{ message() }}</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <div class="stock-summary">
+    <div class="summary-card">
+      <h3>Total Products</h3>
+      <p>{{ inventoryState.inventory().length }}</p>
+    </div>
+
+    <div class="summary-card warning">
+      <h3>Low Stock</h3>
+      <p>{{ inventoryState.lowStockProducts().length }}</p>
+    </div>
+
+    <div class="summary-card danger">
+      <h3>Out of Stock</h3>
+      <p>{{ inventoryState.outOfStockProducts().length }}</p>
+    </div>
+  </div>
+
+  <h2>Product Inventory</h2>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Available Stock</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (product of inventoryState.inventory(); track product.productId) {
+          <tr>
+            <td>{{ product.productName }}</td>
+            <td>{{ product.categoryName }}</td>
+            <td>{{ product.price | currency:'INR':'symbol':'1.2-2' }}</td>
+            <td>{{ product.stockQuantity }}</td>
+
+            <td>
+              @if (product.stockQuantity === 0) {
+                <span class="status out">Out of Stock</span>
+              } @else if (product.isLowStock) {
+                <span class="status low">Low Stock</span>
+              } @else {
+                <span class="status available">Available</span>
+              }
+            </td>
+
+            <td class="actions">
+              <button (click)="openAdjustment(product)">
+                Adjust Stock
+              </button>
+
+              <button class="history-button"
+                      (click)="viewHistory(product)">
+                History
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6">No products found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (selectedProduct(); as product) {
+
+    <section class="details-panel">
+      <div class="panel-header">
+        <h2>{{ product.productName }}</h2>
+
+        <button class="close-button" (click)="closeAdjustment()">
+          Close
+        </button>
+      </div>
+
+      <h3>Stock Adjustment</h3>
+
+      <div class="form-group">
+        <label for="transactionType">Transaction Type</label>
+
+        <select id="transactionType" [(ngModel)]="transactionType">
+          <option value="StockIn">Stock In</option>
+          <option value="StockOut">Stock Out</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="quantity">Quantity</label>
+
+        <input
+          id="quantity"
+          type="number"
+          min="1"
+          [(ngModel)]="quantity"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Notes</label>
+
+        <textarea
+          id="notes"
+          [(ngModel)]="notes"
+          placeholder="Enter adjustment reason">
+        </textarea>
+      </div>
+
+      <button class="submit-button" (click)="adjustStock()">
+        Save Stock Adjustment
+      </button>
+
+      <h3>Transaction History</h3>
+
+      <button class="history-button"
+              (click)="viewHistory(product)">
+        Load History
+      </button>
+
+      @if (loadingHistory()) {
+        <p>Loading transaction history...</p>
+      }
+
+      @if (transactions().length > 0) {
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Quantity Changed</th>
+                <th>Stock After</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (transaction of transactions(); track transaction.inventoryTransactionId) {
+                <tr>
+                  <td>{{ transaction.transactionDate | date:'medium' }}</td>
+                  <td>{{ transaction.transactionType }}</td>
+                  <td>{{ transaction.quantityChanged }}</td>
+                  <td>{{ transaction.stockAfterTransaction }}</td>
+                  <td>{{ transaction.notes || '-' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else if (!loadingHistory()) {
+        <p>No transaction history loaded.</p>
+      }
+    </section>
+  }
+
+</div>
