@@ -9,6 +9,8 @@ using StudentManagement.Models;
 using StudentManagement.Repositories;
 using StudentManagement.Services;
 using StudentManagement.Services.Orders;
+using StudentManagement.Services.Inventory;
+using StudentManagement.Services.Dashboard;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -53,6 +55,9 @@ builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 
 builder.Services.AddScoped<IInventoryRepository, InventoryRepository>();
+builder.Services.AddScoped<IInventoryService, InventoryService>();
+
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 // Read JWT settings
 var jwtSettings = builder.Configuration
     .GetSection("Jwt")
